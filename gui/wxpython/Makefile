@@ -17,8 +17,8 @@ SRCFILES := $(wildcard icons/*.py xml/*) \
 	$(wildcard jupyter_notebook/template_notebooks/*.ipynb) \
 	wxgui.py README.md
 
-DSTFILES := $(patsubst %,$(DSTDIR)/%,$(SRCFILES)) \
-	$(patsubst %.py,$(DSTDIR)/%.pyc,$(filter %.py,$(SRCFILES)))
+DSTFILES := $(patsubst %,$(DSTDIR)/%,$(SRCFILES))
+PYCFILES := $(call pyc_files,$(filter %.py,$(DSTFILES)))
 
 PYDSTDIRS := $(patsubst %,$(DSTDIR)/%,animation core datacatalog jupyter_notebook history dbmgr gcp gmodeler \
 	gui_core iclass lmgr location_wizard main_window mapwin mapdisp modules nviz psmap \
@@ -28,7 +28,7 @@ PYDSTDIRS := $(patsubst %,$(DSTDIR)/%,animation core datacatalog jupyter_noteboo
 
 DSTDIRS := $(patsubst %,$(DSTDIR)/%,icons xml jupyter_notebook/template_notebooks)
 
-default: $(DSTFILES)
+default: $(DSTFILES) $(PYCFILES)
 ifndef CROSS_COMPILING
 	-$(MAKE) $(DSTDIR)/xml/module_items.xml
 	-$(MAKE) xml/menudata.xml

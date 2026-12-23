@@ -13,10 +13,10 @@ MODULES = shortcuts
 
 CLEAN_SUBDIRS = interface grid
 
-PYFILES := $(patsubst %,$(DSTDIR)/%.py,$(MODULES) __init__)
-PYCFILES := $(patsubst %,$(DSTDIR)/%.pyc,$(MODULES) __init__)
+PYFILES := $(patsubst %,$(DSTDIR)/%.py,$(MODULES) __init__) $(GDIR)/__init__.py
+PYCFILES := $(call pyc_files,$(PYFILES))
 
-default: $(PYFILES) $(PYCFILES) $(GDIR)/__init__.py $(GDIR)/__init__.pyc
+default: $(PYFILES) $(PYCFILES)
 	-$(MAKE) -C interface || echo $(CURDIR)/interface >> $(ERRORLOG)
 	-$(MAKE) -C grid || echo $(CURDIR)/grid >> $(ERRORLOG)
 

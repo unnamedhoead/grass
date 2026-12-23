@@ -11,10 +11,10 @@ DSTDIR= $(PGDIR)/gis
 
 MODULES = region
 
-PYFILES := $(patsubst %,$(DSTDIR)/%.py,$(MODULES) __init__)
-PYCFILES := $(patsubst %,$(DSTDIR)/%.pyc,$(MODULES) __init__)
+PYFILES := $(patsubst %,$(DSTDIR)/%.py,$(MODULES) __init__) $(GDIR)/__init__.py
+PYCFILES := $(call pyc_files,$(PYFILES))
 
-default: $(PYFILES) $(PYCFILES) $(GDIR)/__init__.py $(GDIR)/__init__.pyc
+default: $(PYFILES) $(PYCFILES)
 
 $(PYDIR):
 	$(MKDIR) $@

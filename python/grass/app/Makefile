@@ -12,7 +12,7 @@ MODULES = \
 	runtime
 
 PYFILES := $(patsubst %,$(DSTDIR)/%.py,$(MODULES) __init__)
-PYCFILES := $(patsubst %,$(DSTDIR)/%.pyc,$(MODULES) __init__)
+PYCFILES := $(call pyc_files,$(PYFILES))
 
 PYFILES := $(filter-out resource_paths.py,$(PYFILES))
 

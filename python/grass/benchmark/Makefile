@@ -8,7 +8,7 @@ DSTDIR = $(ETC)/python/grass/benchmark
 MODULES = app overview plots results runners __main__
 
 PYFILES := $(patsubst %,$(DSTDIR)/%.py,$(MODULES) __init__)
-PYCFILES := $(patsubst %,$(DSTDIR)/%.pyc,$(MODULES) __init__)
+PYCFILES := $(call pyc_files,$(PYFILES))
 
 default: $(PYFILES) $(PYCFILES)
 
